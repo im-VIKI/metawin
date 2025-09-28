@@ -1,0 +1,214 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Kaito Leaderboard</title>
+<style>
+* { margin: 0; padding: 0; box-sizing: border-box; }
+body { font-family: 'Arial', sans-serif; background: linear-gradient(135deg, #000000 0%, #1a1a2e 50%, #16213e 100%); color: white; min-height: 100vh; display: flex; justify-content: center; padding: 20px; }
+.main-content { width: 80vw; }
+.header { display: flex; justify-content: space-between; align-items: center; margin-bottom: 30px; flex-wrap: wrap; gap: 20px; }
+.project-header h1 { font-size: 32px; background: linear-gradient(45deg, #2563eb, #3b82f6); -webkit-background-clip: text; -webkit-text-fill-color: transparent; }
+.project-header p { color: #9ca3af; }
+.reward-pool { background: linear-gradient(135deg, rgba(37, 99, 235, 0.2), rgba(59, 130, 246, 0.1)); border: 1px solid #2563eb; border-radius: 12px; padding: 20px; text-align: center; min-width: 200px; }
+.reward-amount { font-size: 24px; font-weight: bold; color: #3b82f6; }
+
+.leaderboard-container { display: flex; gap: 20px; flex-wrap: wrap; }
+.leaderboard { background: rgba(0, 0, 0, 0.6); border-radius: 12px; border: 1px solid #374151; overflow: hidden; flex: 1; min-width: 0; margin-top: 20px; }
+.leaderboard-header { background: linear-gradient(90deg, #1f2937, #374151); padding: 15px; display: grid; grid-template-columns: 60px 60px 1fr 80px 100px; gap: 10px; font-weight: bold; border-bottom: 1px solid #4b5563; align-items: center; }
+.leaderboard-row { padding: 10px 15px; display: grid; grid-template-columns: 60px 60px 1fr 80px 100px; gap: 10px; border-bottom: 1px solid rgba(75, 85, 99, 0.3); transition: all 0.3s ease; align-items: center; }
+.leaderboard-row:hover { background: rgba(37, 99, 235, 0.1); }
+.rank { font-weight: bold; color: #3b82f6; }
+.rank.top3 { background: linear-gradient(45deg, #fbbf24, #f59e0b); -webkit-background-clip: text; -webkit-text-fill-color: transparent; }
+.user-img { width: 40px; height: 40px; border-radius: 50%; object-fit: cover; }
+.username { font-weight: 500; }
+.mindshare { color: #10b981; font-weight: 500; }
+.reward { color: #3b82f6; font-weight: bold; }
+.loading { text-align: center; padding: 50px; color: #9ca3af; }
+.spinner { border: 3px solid #1f2937; border-top: 3px solid #2563eb; border-radius: 50%; width: 30px; height: 30px; animation: spin 1s linear infinite; margin: 0 auto 20px; }
+@keyframes spin { 0% { transform: rotate(0deg); } 100% { transform: rotate(360deg); } }
+.btn { padding: 12px 24px; background: linear-gradient(45deg, #2563eb, #3b82f6); color: white; border: none; border-radius: 6px; cursor: pointer; transition: all 0.3s ease; margin-top: 10px; }
+.btn:hover { background: linear-gradient(45deg, #1d4ed8, #2563eb); }
+#searchInput { width: 100%; padding: 10px; border-radius: 8px; border: 1px solid #374151; background: #1f2937; color: white; margin-top: 20px; }
+
+
+
+
+</style>
+</head>
+<body>
+<div class="main-content">
+    <div class="header" style="flex-wrap: wrap; gap: 20px;">
+        <div class="project-header" style="display: flex; align-items: center; gap: 10px;">
+    <img src="https://pbs.twimg.com/profile_images/1969244954494189569/r_6NIM0Q_400x400.jpg" 
+         alt="Project Logo" 
+         style="width:50px; height:50px; border-radius:8px; object-fit:cover;">
+    <div>
+        <h1 id="currentProject">METAWIN</h1>
+        <p>Leaderboard & Rewards</p>
+    </div>
+</div>
+        <div class="info-boxes" style="display: flex; gap: 15px; flex-wrap: wrap;">
+            <div class="reward-pool">
+                <div>Total Reward Pool</div>
+                <div class="reward-amount" id="totalReward">$100,000</div>
+            </div>
+            <div class="reward-pool">
+                <div>Total Users</div>
+                <div class="reward-amount" id="totalUsers">100</div>
+            </div>
+            <div class="reward-pool">
+                <div>Highest Reward</div>
+                <div class="reward-amount" id="highestReward">$25,000</div>
+            </div>
+            <div class="reward-pool">
+                <div>Lowest Reward</div>
+                <div class="reward-amount" id="lowestReward">$10</div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Search Input -->
+    <input type="text" id="searchInput" placeholder="Search by username...">
+
+    <div class="leaderboard-container">
+        <div class="leaderboard" id="topSection">
+            <div class="leaderboard-header">
+                <div>Rank</div>
+                <div>Image</div>
+                <div>Username</div>
+                <div>Mindshare</div>
+                <div>Reward</div>
+            </div>
+            <div id="topData"></div>
+        </div>
+        <div class="leaderboard" id="midSection">
+            <div class="leaderboard-header">
+                <div>Rank</div>
+                <div>Image</div>
+                <div>Username</div>
+                <div>Mindshare</div>
+                <div>Reward</div>
+            </div>
+            <div id="midData"></div>
+        </div>
+        <div class="leaderboard" id="lowSection">
+            <div class="leaderboard-header">
+                <div>Rank</div>
+                <div>Image</div>
+                <div>Username</div>
+                <div>Mindshare</div>
+                <div>Reward</div>
+            </div>
+            <div id="lowData"></div>
+        </div>
+    </div>
+</div>
+
+<script>
+const currentProjectData = { name: "METAWIN", reward: 100000, url: "https://gomtu.xyz/api/kaito/leaderboard/metawin?duration=30D" };
+
+let topUsers = [], midUsers = [], lowUsers = [];
+
+async function loadLeaderboard() {
+    const topData = document.getElementById('topData');
+    const midData = document.getElementById('midData');
+    const lowData = document.getElementById('lowData');
+    const highestRewardEl = document.getElementById('highestReward');
+    const lowestRewardEl = document.getElementById('lowestReward');
+    const totalUsersEl = document.getElementById('totalUsers');
+
+    topData.innerHTML = midData.innerHTML = lowData.innerHTML = `<div class="loading"><div class="spinner"></div>Loading...</div>`;
+
+    try {
+        const proxyUrl = `https://api.allorigins.win/get?url=${encodeURIComponent(currentProjectData.url)}`;
+        const proxyResponse = await fetch(proxyUrl);
+        if (!proxyResponse.ok) throw new Error("Fetch failed");
+        const proxyData = await proxyResponse.json();
+        const data = JSON.parse(proxyData.contents);
+        const leaderboard = data.data && Array.isArray(data.data) ? data.data : [];
+
+        if (!leaderboard.length) {
+            topData.innerHTML = midData.innerHTML = lowData.innerHTML = '<div class="loading">No data available</div>';
+            highestRewardEl.textContent = "$0";
+            lowestRewardEl.textContent = "$0";
+            totalUsersEl.textContent = "0";
+            return;
+        }
+
+        const totalMindshare = leaderboard.reduce((s,u) => s + (u.mindshare||0), 0);
+        const third = Math.ceil(leaderboard.length/3);
+
+        // assign to global arrays
+        topUsers = leaderboard.slice(0, third);
+        midUsers = leaderboard.slice(third, third*2);
+        lowUsers = leaderboard.slice(third*2);
+
+        // Update total users dynamically
+        totalUsersEl.textContent = leaderboard.length;
+
+        // Calculate rewards dynamically
+        const rewards = leaderboard.map(u => totalMindshare ? ((u.mindshare/totalMindshare)*currentProjectData.reward) : 0);
+        const highestReward = Math.max(...rewards).toFixed(2);
+        const lowestReward = Math.min(...rewards).toFixed(2);
+
+        highestRewardEl.textContent = `$${highestReward}`;
+        lowestRewardEl.textContent = `$${lowestReward}`;
+
+        renderFiltered(topUsers, midUsers, lowUsers);
+
+    } catch(e) {
+        console.error(e);
+        topData.innerHTML = midData.innerHTML = lowData.innerHTML = `<div class="loading"><p style="color:#ef4444;">Error loading data</p><button class="btn" onclick="loadLeaderboard()">Retry</button></div>`;
+        highestRewardEl.textContent = "$0";
+        lowestRewardEl.textContent = "$0";
+        totalUsersEl.textContent = "0";
+    }
+}
+
+// Search Function
+const searchInput = document.getElementById('searchInput');
+searchInput.addEventListener('input', () => {
+    const query = searchInput.value.toLowerCase();
+    function filterUsers(users) {
+        return users.filter(u => (u.username || u.name || '').toLowerCase().includes(query));
+    }
+    renderFiltered(
+        filterUsers(topUsers),
+        filterUsers(midUsers),
+        filterUsers(lowUsers)
+    );
+});
+
+function renderFiltered(topUsersList, midUsersList, lowUsersList) {
+    const topData = document.getElementById('topData');
+    const midData = document.getElementById('midData');
+    const lowData = document.getElementById('lowData');
+
+    function renderSection(section, users) {
+        section.innerHTML = users.map((u,i)=>{
+            const rank = u.rank || (i+1);
+            const m = u.mindshare || 0;
+            const totalMindshare = [...topUsers, ...midUsers, ...lowUsers].reduce((s,u)=>s+(u.mindshare||0),0);
+            const reward = totalMindshare ? ((m/totalMindshare)*currentProjectData.reward).toFixed(2) : 0;
+            const imgUrl = u.user_id ? `https://asset.cdn.kaito.ai/twitter-user-profile-img/${u.user_id}.jpg` : '';
+            return `<div class="leaderboard-row">
+                <div class="rank ${rank<=3?'top3':''}">#${rank}</div>
+                <div><img class="user-img" src="${imgUrl}" alt="User Image"></div>
+                <div class="username">${u.username || u.name || 'Unknown'}</div>
+                <div class="mindshare">${m.toFixed(4)}%</div>
+                <div class="reward">$${reward}</div>
+            </div>`;
+        }).join('');
+    }
+
+    renderSection(topData, topUsersList);
+    renderSection(midData, midUsersList);
+    renderSection(lowData, lowUsersList);
+}
+
+window.onload = loadLeaderboard;
+</script>
+</body>
+</html>
