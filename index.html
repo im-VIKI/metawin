@@ -32,7 +32,76 @@ body { font-family: 'Arial', sans-serif; background: linear-gradient(135deg, #00
 .btn:hover { background: linear-gradient(45deg, #1d4ed8, #2563eb); }
 #searchInput { width: 100%; padding: 10px; border-radius: 8px; border: 1px solid #374151; background: #1f2937; color: white; margin-top: 20px; }
 
+@media (max-width: 768px) {
+    .main-content { width: 95vw; }
+    
+    .header { flex-direction: column; align-items: center; text-align: center; }
+    
+    .project-header h1 { font-size: 24px; }
+    
+    .info-boxes { justify-content: center; }
+    
+    .reward-pool { min-width: 150px; padding: 15px; }
+    
+    .reward-amount { font-size: 20px; }
+    
+    .leaderboard-container { 
+        flex-direction: column;
+        gap: 15px;
+    }
+    
+    .leaderboard { 
+        flex: none;
+        width: 100%;
+        margin-top: 15px;
+    }
+    
+    .leaderboard-header,
+    .leaderboard-row {
+        grid-template-columns: 50px 50px 1fr 70px 80px;
+        gap: 8px;
+        padding: 12px 10px;
+        font-size: 14px;
+    }
+    
+    .user-img { width: 35px; height: 35px; }
+    
+    .username { font-size: 13px; }
+    
+    .mindshare, .reward { font-size: 13px; }
+}
 
+@media (max-width: 480px) {
+    .main-content { width: 98vw; padding: 10px; }
+    
+    .header { gap: 15px; }
+    
+    .project-header h1 { font-size: 20px; }
+    
+    .info-boxes { gap: 10px; }
+    
+    .reward-pool { 
+        min-width: 120px; 
+        padding: 12px;
+        font-size: 12px;
+    }
+    
+    .reward-amount { font-size: 18px; }
+    
+    .leaderboard-header,
+    .leaderboard-row {
+        grid-template-columns: 40px 40px 1fr 60px 70px;
+        gap: 5px;
+        padding: 10px 8px;
+        font-size: 12px;
+    }
+    
+    .user-img { width: 30px; height: 30px; }
+    
+    .username, .mindshare, .reward { font-size: 11px; }
+    
+    #searchInput { padding: 8px; font-size: 14px; }
+}
 
 
 </style>
